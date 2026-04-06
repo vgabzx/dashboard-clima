@@ -1,0 +1,153 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Fundo com o gradiente de céu maravilhoso da imagem */
+.dashboard-bg {
+    background: linear-gradient(to bottom, #4a90e2 0%, #87ceeb 40%, #ffb347 100%);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* --- HEADER E BUSCA --- */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.logo { font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+.logo strong { font-weight: 800; }
+
+.search-bar {
+    background: white;
+    border-radius: 30px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    width: 400px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    padding: 10px;
+    width: 100%;
+    font-size: 1rem;
+}
+
+.search-bar button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+/* --- ESTILO DOS CARTÕES (GLASSMORPHISM) --- */
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* --- GRID LAYOUT --- */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.left-column { display: flex; flex-direction: column; gap: 20px; }
+
+/* 1. Clima Principal */
+.main-weather { display: flex; align-items: center; gap: 30px; min-height: 200px; }
+.main-weather img { width: 120px; }
+.main-weather h1 { font-size: 3rem; color: #333; margin-bottom: 10px;}
+.main-weather h2 { font-size: 2rem; font-weight: 600; color: #222; }
+.main-weather p { color: #555; font-size: 1.1rem; }
+.placeholder-text { text-align: center; width: 100%; color: #666; font-size: 1.2rem; }
+
+/* 2. Previsão por Hora */
+.hourly-forecast { display: flex; justify-content: space-between; text-align: center; }
+.hour-item { display: flex; flex-direction: column; gap: 8px; font-weight: 600; color: #444; }
+
+/* 3. Detalhes Extras */
+.extra-details { display: flex; justify-content: space-between; text-align: center; }
+.detail-box { display: flex; flex-direction: column; gap: 5px; }
+.detail-box span { font-size: 0.9rem; color: #666; }
+.detail-box strong { font-size: 1.2rem; color: #222; }
+.detail-box .good { color: #2e7d32; }
+
+/* 4. Coluna Direita (10 Dias) */
+.daily-forecast h3 { margin-bottom: 20px; color: #333; font-size: 1.2rem; }
+.day-list { display: flex; flex-direction: column; gap: 15px; }
+.day-item { display: flex; justify-content: space-between; align-items: center; font-weight: 500; color: #444; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 10px;}
+
+/* --- ATUALIZAÇÕES DO MENU E SCROLL --- */
+
+.links a {
+    transition: 0.3s;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+.links a:hover { opacity: 0.8; }
+
+/* Classe que mostra qual aba está ativa */
+.links a.active {
+    border-bottom-color: white;
+}
+
+/* Transformando a previsão por hora em um carrossel horizontal */
+.hourly-forecast { 
+    display: flex; 
+    gap: 20px; 
+    overflow-x: auto; 
+    padding-bottom: 10px; /* Espaço para a barra de rolagem */
+    /* Suaviza a rolagem em celulares */
+    scroll-behavior: smooth; 
+}
+
+.hourly-forecast::-webkit-scrollbar {
+    height: 6px;
+}
+
+.hourly-forecast::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.hourly-forecast::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.hour-item { 
+    min-width: 50px; 
+    flex-shrink: 0; /* Impede que os itens espremam */
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempo Clima Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-bg">
+        <div class="dashboard-container">
+            
+            <header class="top-nav">
+                <div class="logo">⛅ <strong>TEMPO</strong> CLIMA</div>
+                
+                <div class="search-bar">
+                    <input type="text" id="input-cidade" placeholder="Buscar cidade ou CEP...">
+                    <button id="btn-buscar">🔍</button>
+                </div>
+
+                <nav class="links" id="menu-navegacao">
+                    <a href="#" class="active">HOJE</a>
+                    <a href="#">AMANHÃ</a>
+                    <a href="#">10 DIAS</a>
+                    <a href="#">RADAR</a>
+                </nav>
+            </header>
+
+            <main class="grid-layout">
+                
+                <div class="left-column">
+                    
+                    <div id="resultado-clima" class="glass-card main-weather">
+                        <div class="placeholder-text">Aguardando busca...</div>
+                    </div>
+
+                    <div class="glass-card hourly-forecast">
+                        <div class="hour-item"><span>11h</span><span>⛅</span><span>24°</span></div>
+                        <div class="hour-item"><span>12h</span><span>⛅</span><span>25°</span></div>
+                        <div class="hour-item"><span>13h</span><span>🌤️</span><span>26°</span></div>
+                        <div class="hour-item"><span>14h</span><span>☀️</span><span>27°</span></div>
+                        <div class="hour-item"><span>15h</span><span>☀️</span><span>27°</span></div>
+                        <div class="hour-item"><span>16h</span><span>🌤️</span><span>26°</span></div>
+                        <div class="hour-item"><span>17h</span><span>🌧️</span><span>25°</span></div>
+                        <div class="hour-item"><span>18h</span><span>🌧️</span><span>23°</span></div>
+                    </div>
+
+                    <div class="glass-card extra-details">
+                        <div class="detail-box"><span>Qualidade do Ar</span><strong class="good">38 - Boa</strong></div>
+                        <div class="detail-box"><span>UV Index</span><strong class="good">Baixo - 2</strong></div>
+                        <div class="detail-box"><span>Precipitação</span><strong>30% às 14h</strong></div>
+                        <div class="detail-box"><span>Visibilidade</span><strong>10 km</strong></div>
+                    </div>
+
+                </div>
+
+                <div class="right-column">
+                    
+                    <div class="glass-card daily-forecast">
+                        <h3>Previsão para 10 Dias</h3>
+                        <div class="day-list">
+                            <div class="day-item"><span>Ter 24</span><span>⛅</span><span>18° / 27°</span></div>
+                            <div class="day-item"><span>Qua 25</span><span>☀️</span><span>19° / 28°</span></div>
+                            <div class="day-item"><span>Qui 26</span><span>🌧️</span><span>20° / 26°</span></div>
+                            <div class="day-item"><span>Sex 27</span><span>☀️</span><span>17° / 24°</span></div>
+                            <div class="day-item"><span>Sáb 28</span><span>🌤️</span><span>19° / 25°</span></div>
+                            <div class="day-item"><span>Dom 29</span><span>☀️</span><span>18° / 22°</span></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
